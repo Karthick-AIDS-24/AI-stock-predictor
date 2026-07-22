@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: -apple-system, Segoe UI, Roboto, Arial, sans-serif; background:#0f1115; color:#e6e8eb; margin:0; padding:0; }
+  .container { max-width:680px; margin:0 auto; padding:24px; }
+  .header { text-align:center; padding:20px 0; border-bottom:1px solid #2a2d34; }
+  .header h1 { color:#4f9dff; margin:0; font-size:22px; }
+  .section { margin:24px 0; }
+  .section h2 { font-size:16px; color:#9aa4b2; border-bottom:1px solid #2a2d34; padding-bottom:6px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:8px; border-bottom:1px solid #22252b; }
+  th { color:#9aa4b2; font-weight:600; }
+  .up { color:#2ecc71; font-weight:600; }
+  .down { color:#e74c3c; font-weight:600; }
+  .badge-buy { background:#1b3d2a; color:#2ecc71; padding:2px 8px; border-radius:4px; font-size:12px; }
+  .badge-sell { background:#3d1b1b; color:#e74c3c; padding:2px 8px; border-radius:4px; font-size:12px; }
+  .badge-hold { background:#3d3a1b; color:#f1c40f; padding:2px 8px; border-radius:4px; font-size:12px; }
+  .disclaimer { font-size:11px; color:#6b7280; margin-top:32px; border-top:1px solid #2a2d34; padding-top:16px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>StockPulse AI — Daily Market Report</h1>
+    <p>{{ report_date }}</p>
+  </div>
+
+  <div class="section">
+    <h2>Market Summary</h2>
+    <p>NIFTY 50: <span class="{{ 'up' if nifty_change_pct >= 0 else 'down' }}">{{ nifty_change_pct }}%</span> &nbsp;|&nbsp;
+       SENSEX: <span class="{{ 'up' if sensex_change_pct >= 0 else 'down' }}">{{ sensex_change_pct }}%</span></p>
+    <p>Market Sentiment: <strong>{{ market_sentiment }}</strong></p>
+  </div>
+
+  <div class="section">
+    <h2>Top Gainers</h2>
+    <table>
+      <tr><th>Symbol</th><th>Price</th><th>Change</th><th>AI Prediction</th><th>Confidence</th><th>Action</th></tr>
+      {% for g in top_gainers %}
+      <tr><td>{{ g.symbol }}</td><td>₹{{ g.price }}</td><td class="up">+{{ g.pct_change }}%</td><td>{{ g.ai_direction }}</td><td>{{ g.ai_confidence }}%</td><td><span class="badge-{{ g.recommendation|lower }}">{{ g.recommendation }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Top Losers</h2>
+    <table>
+      <tr><th>Symbol</th><th>Price</th><th>Change</th><th>AI Prediction</th><th>Confidence</th><th>Action</th></tr>
+      {% for l in top_losers %}
+      <tr><td>{{ l.symbol }}</td><td>₹{{ l.price }}</td><td class="down">{{ l.pct_change }}%</td><td>{{ l.ai_direction }}</td><td>{{ l.ai_confidence }}%</td><td><span class="badge-{{ l.recommendation|lower }}">{{ l.recommendation }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>AI Opportunities</h2>
+    <table>
+      <tr><th>Symbol</th><th>Confidence</th><th>Reason</th></tr>
+      {% for o in ai_opportunities %}
+      <tr><td>{{ o.symbol }}</td><td>{{ o.ai_confidence }}%</td><td>{{ o.reason }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Risk Alerts</h2>
+    <table>
+      <tr><th>Symbol</th><th>Risk</th><th>Reason</th></tr>
+      {% for r in risk_alerts %}
+      <tr><td>{{ r.symbol }}</td><td>{{ r.risk_level }}</td><td>{{ r.reason }}</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="section">
+    <h2>Tomorrow's Watchlist</h2>
+    <table>
+      <tr><th>Symbol</th><th>Close</th><th>Predicted</th><th>Range</th><th>Confidence</th><th>Action</th></tr>
+      {% for w in tomorrow_watchlist %}
+      <tr><td>{{ w.symbol }}</td><td>₹{{ w.close }}</td><td>{{ w.direction }}</td><td>₹{{ w.range_low }}–₹{{ w.range_high }}</td><td>{{ w.confidence }}%</td><td><span class="badge-{{ w.recommendation|lower }}">{{ w.recommendation }}</span></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+
+  <div class="disclaimer">
+    This report is generated using historical market data, technical indicators, machine learning models, and sentiment analysis.
+    Predictions are probabilistic and may be incorrect. This is not financial advice. Users should conduct their own research
+    before making investment decisions. StockPulse AI does not guarantee profits or returns of any kind.
+  </div>
+</div>
+</body>
+</html>
