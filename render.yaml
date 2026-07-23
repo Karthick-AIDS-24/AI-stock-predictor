@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: stockpulse-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./marketmind.db
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: DATA_PROVIDER
+        value: yfinance
+      - key: CORS_ORIGINS
+        value: '["https://marketmind-ai-liart.vercel.app"]'
